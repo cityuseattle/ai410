@@ -118,9 +118,11 @@ footer.foot { border-top:1px solid var(--border); text-align:center; font-size:.
 .secnav a { flex:none; font-size:.76rem; font-weight:600; text-decoration:none; color:var(--muted); padding:4px 10px; border-radius:16px; border:1px solid transparent; white-space:nowrap; }
 .secnav a:hover, .secnav a.active { color:var(--accent2); background:var(--accent-light); border-color:var(--accent); }
 .secnav .sep { flex:none; font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding:5px 4px 0 10px; }
+.secnav a.sep { text-decoration:none; border:1px solid transparent; border-radius:16px; padding:4px 10px; cursor:pointer; }
+.secnav a.sep:hover { color:var(--accent2); background:var(--accent-light); border-color:var(--accent); }
 .secnav .sep.on { color:var(--accent2); }
 .secnav .sep.on::before { content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent); margin-right:5px; vertical-align:1px; }
-section.module { scroll-margin-top:calc(var(--header-h,62px) + 56px); }
+section.module, .week-panel { scroll-margin-top:calc(var(--header-h,62px) + 56px); }
 /* Focus not obscured (WCAG 2.4.11): keep a tabbed-to control clear of the sticky header and section nav. */
 a, button, input, select, textarea, summary, [tabindex] { scroll-margin-top:calc(var(--header-h,62px) + 56px); scroll-margin-bottom:16px; }
 .secnav a { scroll-margin:0; }  /* the nav is itself sticky; a margin here would scroll the page */
@@ -258,7 +260,7 @@ body.guide table { color:var(--text); }
   html { font-size:18.8px; }
   header.top { position:static; }
   .secnav { top:0 !important; }
-  section.module { scroll-margin-top:64px; }
+  section.module, .week-panel { scroll-margin-top:64px; }
   a, button, input, select, textarea, summary, [tabindex] { scroll-margin-top:64px; }
   .week-tabs button[data-week] { flex:1 1 0; padding:9px 10px; }
   .week-tabs .tab-sub { display:none; }
