@@ -1,0 +1,99 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "gap": 0.45,
+ "slide_tail": 0.6,
+ "say": [
+  [
+   "AI 410",
+   "AI four ten"
+  ],
+  [
+   "FastAPI",
+   "Fast A P I"
+  ],
+  [
+   "JSON",
+   "jay-son"
+  ],
+  [
+   "Codespaces",
+   "Code spaces"
+  ],
+  [
+   "slash chat",
+   "slash chat"
+  ],
+  [
+   "29,754",
+   "twenty-nine thousand, seven hundred fifty-four"
+  ],
+  [
+   "342",
+   "three forty-two"
+  ],
+  [
+   "87",
+   "eighty-seven"
+  ]
+ ],
+ "title": "AI 410 · Module 1 · Lecture Part 3: The Agentic Loop and Tool Calling",
+ "slides": [
+  {
+   "id": "s1",
+   "lines": [
+    "This is AI 410, Module 1, Lecture Part 3: the agentic loop, and tool calling."
+   ]
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "A plain chat app is one round trip: message in, text out.",
+    "An agent adds a loop. Your backend tells the model which functions exist: a name, a description, and a schema for the arguments."
+   ]
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "Here's one run. A user asks: what's 342 times 87?",
+    "The backend sends the message to Gemini, along with the declaration for a calculate tool.",
+    "Gemini doesn't answer yet. It replies with a function call: calculate, with the expression 342 times 87.",
+    "Your backend runs the real Python function, and gets 29,754.",
+    "It sends that result back to Gemini, with the history so far. That's the loop, and it can repeat.",
+    "Finally, Gemini replies in text, and the backend returns it to the frontend."
+   ]
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "This is what the model reads: the tool declaration.",
+    "A name, a description that says when to use it, and a schema for its arguments."
+   ]
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "Notice what the model never does.",
+    "It never runs the function. It only asks. So deciding which functions to expose is an engineering judgment, not a detail. You'll practice it in the Part B challenge."
+   ]
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "Four common mistakes.",
+    "A vague tool description. It's the only thing the model reads when deciding whether to call a tool.",
+    "Forgetting to send the result back. Without a function response, the model never gets to answer.",
+    "No limit on the loop. A model that keeps asking for tools can loop forever, so cap the number of turns.",
+    "And letting a tool crash the request. Catch the error, and return it as data, so the model can explain it."
+   ]
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "A quick check before the build.",
+    "A user asks: what's two plus two, and what's ten times that? How many times might the loop go round, and what does the backend send Gemini on each pass?",
+    "Then open the Agentic Loop Simulator, and watch where each example exits the loop."
+   ]
+  }
+ ]
+}

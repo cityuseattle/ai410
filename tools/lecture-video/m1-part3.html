@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI 410 · M1 Part 3 slides</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<section class="slide s1" id="s1">
+  <div class="eyebrow">AI 410 · AI Engineering · Module 1</div>
+  <h1>Lecture Part 3:<br>The Agentic Loop &amp; Tool Calling</h1>
+  <div class="bar"></div>
+  <div class="foot"><span><b>City University of Seattle</b> · School of Technology &amp; Computing</span><span>Narrated with a synthetic voice · captions available</span></div>
+</section>
+<section class="slide" id="s2">
+  <div class="eyebrow">From chat to agent</div>
+  <h2>One round trip, or a loop</h2>
+  <div class="flow">
+    <div class="box">Message</div><div class="arrow">→</div><div class="box model">Model</div><div class="arrow">→</div><div class="box">Text</div>
+  </div>
+  <div class="notes"><div class="note" data-step="2">An agent adds a loop: the backend tells the model which functions exist (name, description, parameter schema).</div></div>
+  <div class="foot"><span><b>AI 410</b> · Module 1 · Part 3</span><span>The agentic loop & tool calling</span></div>
+</section>
+<section class="slide" id="s3">
+  <div class="eyebrow">One run</div>
+  <h2 style="margin-bottom:28px">"What's 342 times 87?"</h2>
+  <div class="flow6">
+    <div class="f6" data-step="1"><span class="n">1</span><span>User asks <b>"What's 342 times 87?"</b>; the frontend POSTs it to <code>/chat</code></span></div>
+    <div class="f6" data-step="2"><span class="n">2</span><span>Backend sends the message + the <code>calculate</code> tool declaration to Gemini</span></div>
+    <div class="f6 fc" data-step="3"><span class="n">3</span><span>Gemini replies with <code>function_call: calculate(expression="342*87")</code>, no text yet</span></div>
+    <div class="f6" data-step="4"><span class="n">4</span><span>Backend runs the real Python function → <code>29754</code></span></div>
+    <div class="f6 fc" data-step="5"><span class="n">5</span><span>Backend sends the <code>function_response</code> back, with the history. <b>The loop can repeat.</b></span></div>
+    <div class="f6" data-step="6"><span class="n">6</span><span>Gemini replies in text: <b>"342 × 87 = 29,754."</b> → frontend</span></div>
+  </div>
+  <div class="foot"><span><b>AI 410</b> · Module 1 · Part 3</span><span>The agentic loop & tool calling</span></div>
+</section>
+<section class="slide" id="s4">
+  <div class="eyebrow">What the model reads</div>
+  <h2 style="margin-bottom:36px">A tool declaration</h2>
+<pre class="code">calculate_tool = {
+    <span class="hl" data-step="2">"name": "calculate"</span>,
+    <span class="hl" data-step="2">"description": "Evaluate a basic arithmetic expression. Use for any math."</span>,
+    <span class="hl" data-step="2">"parameters"</span>: {
+        "type": "object",
+        "properties": {"expression": {"type": "string", "description": "e.g. '342*87'"}},
+        "required": ["expression"],
+    },
+}</pre>
+  <div class="foot"><span><b>AI 410</b> · Module 1 · Part 3</span><span>The agentic loop & tool calling</span></div>
+</section>
+<section class="slide" id="s5">
+  <div class="eyebrow">The key property</div>
+  <div class="insight" style="margin-top:60px" data-step="2">The model never runs the function. <em>It only asks.</em></div>
+  <div class="notes" style="margin-top:70px"><div class="note" data-step="2">Which functions to expose is an engineering judgment: you'll practice it in the Part B challenge.</div></div>
+  <div class="foot"><span><b>AI 410</b> · Module 1 · Part 3</span><span>The agentic loop & tool calling</span></div>
+</section>
+<section class="slide" id="s6">
+  <div class="eyebrow">Common mistakes</div>
+  <h2 style="margin-bottom:36px">Four to avoid</h2>
+  <div class="mist">
+    <div class="mi" data-step="2"><div class="n">1</div><div><h4>A vague tool description</h4><p>It's the only thing the model reads to decide when to call a tool.</p></div></div>
+    <div class="mi" data-step="3"><div class="n">2</div><div><h4>Forgetting to send the result back</h4><p>No <code>function_response</code>, no answer.</p></div></div>
+    <div class="mi" data-step="4"><div class="n">3</div><div><h4>No limit on the loop</h4><p>A model that keeps asking for tools can loop forever. Cap the turns.</p></div></div>
+    <div class="mi" data-step="5"><div class="n">4</div><div><h4>Letting a tool crash the request</h4><p>Catch the error and return it as data, so the model can explain it.</p></div></div>
+  </div>
+  <div class="foot"><span><b>AI 410</b> · Module 1 · Part 3</span><span>The agentic loop & tool calling</span></div>
+</section>
+<section class="slide" id="s7">
+  <div class="eyebrow">Quick check</div>
+  <h2>Before the build</h2>
+  <div class="check" data-step="2">"What's 2 + 2, and what's 10 times that?"<br>How many times might the loop go round, and what does the backend send Gemini on each pass?</div>
+  <div class="next" data-step="3"><span>Then →</span> the Agentic Loop Simulator: watch where each example exits the loop</div>
+  <div class="foot"><span><b>AI 410</b> · Module 1 · Part 3</span><span>The agentic loop & tool calling</span></div>
+</section>
+
+<script>
+function show() {
+  var m = (location.hash || '#s1-1').slice(1).split('-'), id = m[0], step = +m[1] || 1;
+  document.querySelectorAll('.slide').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+  document.querySelectorAll('#' + id + ' [data-step]').forEach(function (e) { e.classList.toggle('shown', +e.dataset.step <= step); });
+}
+addEventListener('hashchange', show); show();
+</script>
+</body>
+</html>

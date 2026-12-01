@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:08.150
+This is AI 410, AI Engineering, Module 1, Lecture Part 1: the anatomy of a full-stack AI app.
+
+2
+00:00:09.550 --> 00:00:13.350
+Every app you build this term has the same three-piece shape.
+
+3
+00:00:13.800 --> 00:00:22.800
+The frontend collects the user's message and shows the reply. Right now it's a Streamlit page. In AIC 4, it becomes a mobile app.
+
+4
+00:00:23.250 --> 00:00:31.975
+The backend is a FastAPI server. It receives the message, adds anything the model needs, calls the model, and runs any tools.
+
+5
+00:00:32.425 --> 00:00:41.000
+And the LLM, Google's Gemini, receives text and returns text. Or, as you'll see in Part 3, a request to run a function.
+
+6
+00:00:42.400 --> 00:00:44.525
+So why not skip the backend?
+
+7
+00:00:44.975 --> 00:00:51.775
+Picture a quick demo that calls Gemini straight from the frontend, with the API key pasted into the code.
+
+8
+00:00:52.225 --> 00:00:59.650
+Within an hour of sharing the link, anyone with the browser's developer tools can copy that key, and spend its quota.
+
+9
+00:01:00.100 --> 00:01:08.975
+Moving the call behind a backend doesn't make the app smarter. It makes the secret unreachable. And tools need somewhere trustworthy to run, too.
+
+10
+00:01:10.375 --> 00:01:13.050
+The two halves talk over HTTP.
+
+11
+00:01:13.500 --> 00:01:19.800
+The frontend sends a POST request to slash chat, with a small JSON body holding the message.
+
+12
+00:01:20.250 --> 00:01:23.750
+The backend answers with JSON holding the reply.
+
+13
+00:01:24.200 --> 00:01:35.075
+That request and response are the contract. Keep it the same, and you can swap either side. In AIC 4, you'll add a phone app without touching the backend's AI code.
+
+14
+00:01:36.475 --> 00:01:38.375
+Three common mistakes.
+
+15
+00:01:38.825 --> 00:01:47.025
+Putting the API key anywhere the user's device can see it. It belongs in the backend's dot env file, which git ignores.
+
+16
+00:01:47.475 --> 00:01:56.125
+Committing that dot env file. If a key ever lands in a commit, treat it as leaked: delete it in Google AI Studio, and make a new one.
+
+17
+00:01:56.575 --> 00:02:02.200
+And calling the model from the frontend, just for now. Shortcuts like that tend to ship.
+
+18
+00:02:03.600 --> 00:02:05.800
+A quick check before you move on.
+
+19
+00:02:06.250 --> 00:02:11.925
+Name two things the backend does that the frontend must never do, and one reason for each.
+
+20
+00:02:12.375 --> 00:02:16.125
+Next, in Part 2: what an LLM actually does.

@@ -1,0 +1,93 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "gap": 0.45,
+ "slide_tail": 0.6,
+ "say": [
+  [
+   "AI 410",
+   "AI four ten"
+  ],
+  [
+   "FastAPI",
+   "Fast A P I"
+  ],
+  [
+   "JSON",
+   "jay-son"
+  ],
+  [
+   "Codespaces",
+   "Code spaces"
+  ],
+  [
+   "slash chat",
+   "slash chat"
+  ],
+  [
+   "29,754",
+   "twenty-nine thousand, seven hundred fifty-four"
+  ],
+  [
+   "342",
+   "three forty-two"
+  ],
+  [
+   "87",
+   "eighty-seven"
+  ]
+ ],
+ "title": "AI 410 · Module 1 · Lecture Part 1: Anatomy of a Full-Stack AI App",
+ "slides": [
+  {
+   "id": "s1",
+   "lines": [
+    "This is AI 410, AI Engineering, Module 1, Lecture Part 1: the anatomy of a full-stack AI app."
+   ]
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "Every app you build this term has the same three-piece shape.",
+    "The frontend collects the user's message and shows the reply. Right now it's a Streamlit page. In AIC 4, it becomes a mobile app.",
+    "The backend is a FastAPI server. It receives the message, adds anything the model needs, calls the model, and runs any tools.",
+    "And the LLM, Google's Gemini, receives text and returns text. Or, as you'll see in Part 3, a request to run a function."
+   ]
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "So why not skip the backend?",
+    "Picture a quick demo that calls Gemini straight from the frontend, with the API key pasted into the code.",
+    "Within an hour of sharing the link, anyone with the browser's developer tools can copy that key, and spend its quota.",
+    "Moving the call behind a backend doesn't make the app smarter. It makes the secret unreachable. And tools need somewhere trustworthy to run, too."
+   ]
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "The two halves talk over HTTP.",
+    "The frontend sends a POST request to slash chat, with a small JSON body holding the message.",
+    "The backend answers with JSON holding the reply.",
+    "That request and response are the contract. Keep it the same, and you can swap either side. In AIC 4, you'll add a phone app without touching the backend's AI code."
+   ]
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "Three common mistakes.",
+    "Putting the API key anywhere the user's device can see it. It belongs in the backend's dot env file, which git ignores.",
+    "Committing that dot env file. If a key ever lands in a commit, treat it as leaked: delete it in Google AI Studio, and make a new one.",
+    "And calling the model from the frontend, just for now. Shortcuts like that tend to ship."
+   ]
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "A quick check before you move on.",
+    "Name two things the backend does that the frontend must never do, and one reason for each.",
+    "Next, in Part 2: what an LLM actually does."
+   ]
+  }
+ ]
+}

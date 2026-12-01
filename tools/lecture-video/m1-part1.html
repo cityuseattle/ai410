@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI 410 · M1 Part 1 slides</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<section class="slide s1" id="s1">
+  <div class="eyebrow">AI 410 · AI Engineering · Module 1</div>
+  <h1>Lecture Part 1:<br>Anatomy of a Full-Stack AI App</h1>
+  <div class="bar"></div>
+  <div class="foot"><span><b>City University of Seattle</b> · School of Technology &amp; Computing</span><span>Narrated with a synthetic voice · captions available</span></div>
+</section>
+<section class="slide" id="s2">
+  <div class="eyebrow">Every app this term</div>
+  <h2>Three pieces</h2>
+  <div class="three">
+    <div class="box" data-step="2">Frontend<p>Streamlit chat page now, a mobile app in AIC 4. Collects the message, shows the reply.</p></div>
+    <div class="ar" data-step="3">⇄</div>
+    <div class="box model" data-step="3">Backend 🔑<p>FastAPI server. Holds the API key, calls the model, runs tools.</p></div>
+    <div class="ar" data-step="4">⇄</div>
+    <div class="box" data-step="4">LLM<p>Gemini API. Text in, text (or a function call) out.</p></div>
+  </div>
+  <div class="foot"><span><b>AI 410</b> · Module 1 · Part 1</span><span>Anatomy of a full-stack AI app</span></div>
+</section>
+<section class="slide" id="s3">
+  <div class="eyebrow">Worked example</div>
+  <h2>Why not skip the backend?</h2>
+  <div class="cols">
+    <div class="col" data-step="2"><h3>Key in the frontend</h3><p class="ans">The demo calls Gemini straight from the browser, with the API key in the code.</p><p class="ans" data-step="3" style="color:#b42318;font-weight:700">Anyone with developer tools can copy the key and spend its quota.</p></div>
+    <div class="col" data-step="4"><h3>Key in the backend</h3><p class="ans">Not smarter: the secret is unreachable.</p><p class="same">And tools need somewhere trustworthy to run.</p></div>
+  </div>
+  <div class="foot"><span><b>AI 410</b> · Module 1 · Part 1</span><span>Anatomy of a full-stack AI app</span></div>
+</section>
+<section class="slide" id="s4">
+  <div class="eyebrow">The contract</div>
+  <h2>The two halves talk over HTTP</h2>
+  <div class="flow6">
+    <div class="f6" data-step="2"><span class="n">→</span><span><code>POST /chat</code> &nbsp;<code>{"message": "What's 342 times 87?"}</code></span></div>
+    <div class="f6 fc" data-step="3"><span class="n">←</span><span><code>{"reply": "342 × 87 = 29,754."}</code></span></div>
+  </div>
+  <div class="notes" style="margin-top:56px"><div class="note" data-step="4">Keep the contract the same, and either side can change. AIC 4 adds a phone app without touching the backend's AI code.</div></div>
+  <div class="foot"><span><b>AI 410</b> · Module 1 · Part 1</span><span>Anatomy of a full-stack AI app</span></div>
+</section>
+<section class="slide" id="s5">
+  <div class="eyebrow">Common mistakes</div>
+  <h2 style="margin-bottom:44px">Three to avoid</h2>
+  <div class="mist">
+    <div class="mi" data-step="2"><div class="n">1</div><div><h4>The API key where the user can see it</h4><p>Not in frontend code, a mobile app or a public repo. It belongs in <code>backend/.env</code>, which git ignores.</p></div></div>
+    <div class="mi" data-step="3"><div class="n">2</div><div><h4>Committing <code>.env</code></h4><p>A key in a commit is leaked: delete it in Google AI Studio and make a new one.</p></div></div>
+    <div class="mi" data-step="4"><div class="n">3</div><div><h4>Calling the model from the frontend "just for now"</h4><p>Shortcuts like this tend to ship. Start with the backend in the middle.</p></div></div>
+  </div>
+  <div class="foot"><span><b>AI 410</b> · Module 1 · Part 1</span><span>Anatomy of a full-stack AI app</span></div>
+</section>
+<section class="slide" id="s6">
+  <div class="eyebrow">Quick check</div>
+  <h2>Before you move on</h2>
+  <div class="check" data-step="2">Name two things the backend does that the frontend must never do, and one reason for each.</div>
+  <div class="next" data-step="3"><span>Next →</span> Part 2: what an LLM actually does</div>
+  <div class="foot"><span><b>AI 410</b> · Module 1 · Part 1</span><span>Anatomy of a full-stack AI app</span></div>
+</section>
+
+<script>
+function show() {
+  var m = (location.hash || '#s1-1').slice(1).split('-'), id = m[0], step = +m[1] || 1;
+  document.querySelectorAll('.slide').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+  document.querySelectorAll('#' + id + ' [data-step]').forEach(function (e) { e.classList.toggle('shown', +e.dataset.step <= step); });
+}
+addEventListener('hashchange', show); show();
+</script>
+</body>
+</html>

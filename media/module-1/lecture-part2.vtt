@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:06.050
+This is AI 410, Module 1, Lecture Part 2: what an LLM actually does.
+
+2
+00:00:07.450 --> 00:00:13.300
+An LLM reads a sequence of tokens, which are word pieces, and predicts the next one.
+
+3
+00:00:13.750 --> 00:00:18.350
+It gives every token it knows a score, and turns the scores into odds.
+
+4
+00:00:18.800 --> 00:00:23.925
+Then it draws one, adds it to the text, and repeats, until it decides to stop.
+
+5
+00:00:25.325 --> 00:00:30.550
+Because each token is drawn from odds, the same input can give different answers.
+
+6
+00:00:31.000 --> 00:00:39.050
+Temperature controls the spread. Turn it down, and the top word wins almost every time. Turn it up, and the odds flatten out.
+
+7
+00:00:39.500 --> 00:00:46.850
+That's a feature for writing, and a hazard for software. It's why "it worked once" is never a complete evaluation.
+
+8
+00:00:48.250 --> 00:00:55.700
+Everything the model knows about your conversation is whatever fits in its context window, for that one request.
+
+9
+00:00:56.150 --> 00:01:04.650
+That's the system instruction, any chat history your backend chose to resend, any retrieved documents, and the user's latest message.
+
+10
+00:01:05.100 --> 00:01:09.025
+It doesn't remember the last request, unless you send it again.
+
+11
+00:01:10.425 --> 00:01:12.475
+That gives you two levers.
+
+12
+00:01:12.925 --> 00:01:16.650
+Prompt engineering asks: how should I word the request?
+
+13
+00:01:17.100 --> 00:01:25.425
+Context engineering asks: what should the model see at all? That lives in your backend code, which decides what goes into each request.
+
+14
+00:01:26.825 --> 00:01:28.675
+Here's how that bites.
+
+15
+00:01:29.125 --> 00:01:34.300
+A student types: I'm Dana. Then: what's my name? The model says it doesn't know.
+
+16
+00:01:34.750 --> 00:01:43.650
+The page shows both messages, but the backend sent only the latest one. What the user sees, and what the model sees, are different things.
+
+17
+00:01:45.050 --> 00:01:46.950
+Three common mistakes.
+
+18
+00:01:47.400 --> 00:01:51.675
+Believing the model remembers you. History is your backend's job.
+
+19
+00:01:52.125 --> 00:01:57.875
+Testing once. One good answer proves little, so run important checks several times.
+
+20
+00:01:58.325 --> 00:02:06.775
+And sending ever-longer history. Every resent turn costs tokens, and eventually it won't fit. Real apps trim or summarise.
+
+21
+00:02:08.175 --> 00:02:10.375
+A quick check before you move on.
+
+22
+00:02:10.825 --> 00:02:21.425
+The page keeps every message, but the backend receives only the latest one. Does the model remember earlier turns? Decide, then confirm it in Week 1's build.
+
+23
+00:02:21.875 --> 00:02:25.850
+Next, in Part 3: the agentic loop, and tool calling.

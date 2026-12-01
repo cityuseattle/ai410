@@ -1,0 +1,89 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "gap": 0.5,
+ "section_gap": 1.2,
+ "say": [
+  [
+   "AI 410",
+   "AI four ten"
+  ],
+  [
+   "FastAPI",
+   "Fast A P I"
+  ],
+  [
+   "JSON",
+   "jay-son"
+  ],
+  [
+   "Codespaces",
+   "Code spaces"
+  ],
+  [
+   "slash chat",
+   "slash chat"
+  ],
+  [
+   "29,754",
+   "twenty-nine thousand, seven hundred fifty-four"
+  ],
+  [
+   "342",
+   "three forty-two"
+  ],
+  [
+   "87",
+   "eighty-seven"
+  ]
+ ],
+ "title": "AI 410 · Module 1 · Lecture audio overview: From chat box to agent",
+ "sections": [
+  {
+   "heading": "Introduction",
+   "lines": [
+    "This is the audio overview for AI 410, AI Engineering, Module 1: from chat box to agent.",
+    "It's narrated with a synthetic voice, and there's a written transcript with it.",
+    "Use it to preview the lecture before you start, or to review it afterwards. It covers the same three parts as the written lecture, in about four minutes."
+   ]
+  },
+  {
+   "heading": "Part 1: Anatomy of a full-stack AI app",
+   "lines": [
+    "Part 1 is the shape of every app you'll build this term.",
+    "There are three pieces. The frontend collects the user's message and shows the reply. The backend, a FastAPI server, receives the message, calls the model, and runs any tools. And the LLM, Google's Gemini, receives text and returns text.",
+    "The backend exists first of all to keep the API key secret. A key in frontend code can be copied by anyone who opens the browser's developer tools.",
+    "The two halves talk over HTTP: a POST request with the message in, a JSON reply out. That request and response are the contract, so either side can change without breaking the other."
+   ]
+  },
+  {
+   "heading": "Part 2: What an LLM actually does",
+   "lines": [
+    "Part 2 is about the model itself.",
+    "An LLM reads tokens, which are word pieces, scores every token it knows, turns the scores into odds, and draws the next one. Then it repeats.",
+    "Because it draws from odds, the same input can give different answers. Temperature controls how spread out those odds are. So one good answer proves little: test important things several times.",
+    "And the model only knows what's in this request, its context window. It doesn't remember earlier messages unless your backend sends them again. Prompt engineering is how you word a request. Context engineering is deciding what the model sees at all."
+   ]
+  },
+  {
+   "heading": "Part 3: The agentic loop and tool calling",
+   "lines": [
+    "Part 3 turns a chat app into an agent.",
+    "Your backend tells the model which functions exist, with a name, a description, and a schema for the arguments.",
+    "When a function would help, the model doesn't answer in text. It replies with a function call. Your backend runs the real function, sends the result back, and asks again. That's the loop. It ends when the model replies in text.",
+    "The model never runs anything itself. It only asks. So choosing which functions to expose is an engineering decision.",
+    "Write clear tool descriptions, always send results back, cap the number of turns, and return tool errors as data instead of crashing."
+   ]
+  },
+  {
+   "heading": "Before you start the build",
+   "lines": [
+    "Three questions to carry into the week.",
+    "What does the backend do that the frontend must never do?",
+    "If the page shows every message but the backend sends only the latest, does the model remember?",
+    "And for: what's two plus two, and ten times that? How many times does the loop go round?",
+    "Then open the Agentic Loop Simulator, and step through it."
+   ]
+  }
+ ]
+}
