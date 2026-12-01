@@ -59,12 +59,12 @@
   <div class="secnav-inner">
     <a href="#overview">Overview</a>
     <a href="#weekly">Weekly debates &amp; checks</a>
-    <span class="sep">Week 9</span>
+    <a class="sep" href="#backlog">Week 9</a>
     <a href="#backlog">Backlog &amp; Sprint 1</a>
     <a href="#roles">Roles &amp; tools</a>
     <a href="#build">Build</a>
     <a href="#standups">Standups</a>
-    <span class="sep">Week 10</span>
+    <a class="sep" href="#freeze">Week 10</a>
     <a href="#freeze">Freeze &amp; rehearse</a>
     <a href="#demo">Demo plan</a>
     <a href="#reflect">Self-check &amp; reflection</a>
@@ -95,13 +95,13 @@
     <tr><td>Final presentation</td><td>20</td><td>15 content slides plus 4 (cover, agenda, key references, Q&amp;A); 15 minutes plus 5 for questions, every member speaking (solo: you present and answer every question).</td></tr>
     <tr><td>Demo video</td><td>10</td><td>1–2 minutes, public YouTube link: the problem, how the system works, and a title card naming who built what (solo: just you).</td></tr>
   </table></div>
-  <p class="small">The team deliverables across the three phases add up to 200 points; with the individual interview (200), the Term Project is 400 points, 40% of the course. Full rubrics: the Term Project section of the syllabus (in Brightspace).</p>
+  <p class="small">The team deliverables across the three phases add up to 200 points; with the individual interview (200), the Term Project is 400 points, 40% of the course. Submit each deliverable in Brightspace by its due date. Full rubrics: the Term Project section of the syllabus (in Brightspace).</p>
   <div class="callout blue" id="interview"><span class="label">Term Project interview · Week 9 or 10 · 200 pts · required</span><p>Every student, solo or in a group, has a one-on-one interview of about 15 minutes with the instructor. Bring your running system: you walk through it and answer questions about how it works and why it was built that way. It's graded individually and is worth 200 points, half of your Term Project grade; it needs no extra deliverable and no slides. Your instructor posts sign-up times in Brightspace.</p></div>
 </section>
 
 <section class="module card" id="weekly">
   <div class="module-head"><div class="module-icon">⚖️</div><div><h2>Weekly Concept Debates and Knowledge Checks</h2><div class="module-meta"><span class="tag">CD09 · CD10 · KC09 · KC10</span><span class="tag">10 pts each</span></div></div></div>
-  <p>The weekly rhythm keeps going through the project weeks: one Concept Debate and one Knowledge Check each week, graded separately from the Term Project. Both debates use the usual three stages (Stage 1 by Tuesday, Stage 2 by Thursday, Stage 3 by Saturday) and the usual <a href="../start-here/ai-use.html">AI rule</a>: AI can help you think, but the posts are your own words.</p>
+  <p>The weekly rhythm keeps going through the project weeks: one Concept Debate and one Knowledge Check each week, graded separately from the Term Project. Both debates run on the Brightspace discussion board, with the usual three stages (Stage 1 by Tuesday, Stage 2 by Thursday, Stage 3 by Saturday) and the usual <a href="../start-here/ai-use.html">AI rule</a>: AI can help you think, but the posts are your own words.</p>
   <h3 id="cd09">Week 9 · Concept Debate CD09</h3>
   <div class="callout violet"><span class="label">The question</span><p style="font-size:1.02rem"><strong>For a production agent, should a team adopt a managed agent framework, or keep the hand-written loop it understands?</strong></p></div>
   <p class="small"><b>Debate Group 1 argues Side B and Debate Group 2 argues Side A.</b></p>
@@ -284,7 +284,7 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 
 /* section nav highlight */
 (function(){
-  var links=[].slice.call(document.querySelectorAll('.secnav a')); var map={};
+  var links=[].slice.call(document.querySelectorAll('.secnav a:not(.sep)')); var map={};
   links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
   if(!('IntersectionObserver' in window)) return;
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(l){l.classList.remove('active');}); var a=map[e.target.id]; if(a){ a.classList.add('active'); var c=a.parentElement, ar=a.getBoundingClientRect(), cr=c.getBoundingClientRect(); c.scrollLeft += (ar.left+ar.width/2)-(cr.left+cr.width/2); } } }); },{rootMargin:'-45% 0px -50% 0px'});
