@@ -1926,13 +1926,20 @@ wireChecklist('refineList','refineProgress','done','ai410-'+LESSON+'-refine');
 (function(){
   var panels=[].slice.call(document.querySelectorAll('.week-panel')); if(!panels.length) return;
   var tabs=[].slice.call(document.querySelectorAll('.week-tabs [data-week]')), all=document.querySelector('.week-tabs .show-all');
+  /* the tab choice lasts for this browser tab only, so a new visit starts on the first week */
   var key='ai410-tab-'+location.pathname;
-  function save(v){ try{ localStorage.setItem(key,v); }catch(e){} }
-  function load(){ try{ return localStorage.getItem(key); }catch(e){ return null; } }
+  function save(v){ try{ sessionStorage.setItem(key,v); }catch(e){} }
+  function load(){ try{ return sessionStorage.getItem(key); }catch(e){ return null; } }
+  try{ localStorage.removeItem(key); }catch(e){}
+  var seps=[].slice.call(document.querySelectorAll('.secnav .sep'));
+  if(all){ var hint=document.createElement('span'); hint.className='tab-hint'; hint.textContent='Searching the page? Show both weeks first (Ctrl/Cmd+F does it for you).'; all.parentNode.appendChild(hint); }
   function show(w){
     panels.forEach(function(p){ p.hidden = !(w==='all' || p.getAttribute('data-week')===w); });
     tabs.forEach(function(t){ t.setAttribute('aria-pressed', String(t.getAttribute('data-week')===w)); });
     if(all) all.textContent = w==='all' ? 'Show one week at a time' : 'Show both weeks';
+    /* mark the open week's label in the sticky section menu */
+    seps.forEach(function(s,i){ var on = w!=='all' && panels[i] && !panels[i].hidden; s.classList.toggle('on', on); if(on) s.setAttribute('aria-current','true'); else s.removeAttribute('aria-current');
+      var bar=s.parentNode; if(on && bar.scrollWidth>bar.clientWidth) bar.scrollLeft += s.getBoundingClientRect().left - bar.getBoundingClientRect().left - 8; });
   }
   function weekOf(id){ var el=id && document.getElementById(id); var p=el && el.closest('.week-panel'); return p ? p.getAttribute('data-week') : null; }
   document.body.classList.add('tabs-on');
@@ -1947,6 +1954,8 @@ wireChecklist('refineList','refineProgress','done','ai410-'+LESSON+'-refine');
     var cur=panels.filter(function(p){return !p.hidden;}).map(function(p){return p.getAttribute('data-week');});
     if(cur.indexOf(w)===-1){ show(w); save(w); }
   }, true);
+  /* browser find can't see a hidden week, so Ctrl/Cmd+F shows both before the find bar opens */
+  document.addEventListener('keydown',function(e){ if((e.ctrlKey||e.metaKey) && !e.altKey && (e.key==='f'||e.key==='F') && panels.some(function(p){return p.hidden;})){ show('all'); save('all'); } });
   window.addEventListener('hashchange',function(){ var w=weekOf(location.hash.slice(1)); if(w && document.querySelector('.week-panel[data-week="'+w+'"]').hidden){ show(w); var el=document.getElementById(location.hash.slice(1)); if(el) el.scrollIntoView(); } });
   /* due checklist ticks */
   [].slice.call(document.querySelectorAll('.due-card input[data-k]')).forEach(function(cb){
