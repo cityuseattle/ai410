@@ -53,6 +53,11 @@
 .wt .where { font-size:.78rem; color:var(--muted); }
 .wt-nav { display:flex; gap:8px; margin-top:12px; align-items:center; }
 .wt-nav .count { margin-left:auto; font-size:.78rem; color:var(--muted); }
+.keys { margin-top:12px; border-top:1px solid var(--border); padding-top:10px; font-size:.82rem; }
+.keys summary { cursor:pointer; font-weight:700; color:var(--accent2); }
+.keys dl { display:grid; grid-template-columns:auto 1fr; gap:5px 12px; margin:6px 0 0; align-items:center; }
+.keys dt { white-space:nowrap; } .keys dd { margin:0; }
+kbd { font:700 .74rem "JetBrains Mono",ui-monospace,monospace; background:var(--surface2); color:var(--text); border:1px solid var(--border); border-bottom-width:2px; border-radius:5px; padding:1px 6px; }
 .legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.8rem; margin-top:10px; }
 .legend span::before { content:""; display:inline-block; width:18px; height:4px; border-radius:2px; vertical-align:3px; margin-right:6px; background:currentColor; }
 .legend .l1 { color:var(--blue); } .legend .l2 { color:var(--violet); } .legend .l3 { color:var(--amber); } .legend .l4 { color:var(--rose); }
@@ -83,7 +88,7 @@
 
 <section class="module card" id="map">
   <div class="module-head"><div class="module-icon">🗺️</div><div><h2>Step through a request</h2><div class="module-meta"><span class="tag">Ungraded</span><span class="tag blue">All 4 AICs</span></div></div></div>
-  <p>Pick a request, then step through it with <b>Next</b> or the arrow keys, or click any step. The boxes and arrows that step uses light up in the colour of its AIC. Everything the map shows is also written out in the steps, so you can follow along with the list alone.</p>
+  <p>Pick a request, then step through it with <b>Next</b>, the arrow keys or the other <a href="#keys">keyboard shortcuts</a>, or click any step. The boxes and arrows that step uses light up in the colour of its AIC. Everything the map shows is also written out in the steps, so you can follow along with the list alone.</p>
 
   <div class="flows" role="group" aria-label="Requests" id="flows"></div>
 
@@ -115,6 +120,19 @@
         <span class="count" id="count"></span>
       </div>
       <p style="margin:10px 0 0"><button class="btn secondary" type="button" id="all" aria-pressed="false" style="font-size:.78rem;padding:5px 10px">Show every step's details</button></p>
+      <details class="keys" id="keys">
+        <summary>Keyboard shortcuts</summary>
+        <p class="small muted" style="margin:6px 0">They work while focus is anywhere in this walkthrough: click it or Tab into it first.</p>
+        <dl>
+          <dt><kbd>→</kbd> <kbd>N</kbd> <kbd>J</kbd></dt><dd>Next step</dd>
+          <dt><kbd>←</kbd> <kbd>P</kbd> <kbd>K</kbd></dt><dd>Previous step</dd>
+          <dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>First or last step</dd>
+          <dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Pick a request</dd>
+          <dt><kbd>D</kbd></dt><dd>Show or hide every step's details</dd>
+          <dt><kbd>?</kbd></dt><dd>Open or close this list</dd>
+        </dl>
+        <p class="small muted" style="margin:6px 0 0">On the map itself, the arrow keys scroll it sideways; use <kbd>N</kbd> and <kbd>P</kbd> there.</p>
+      </details>
       <p class="sr-only" aria-live="polite" id="live"></p>
     </div>
   </div>
@@ -234,10 +252,10 @@
   try{ var s=(sessionStorage.getItem(key)||'').split(':'); if(s.length===2 && FLOWS[+s[0]] && FLOWS[+s[0]].steps[+s[1]]){ f=+s[0]; i=+s[1]; } }catch(e){}
   if(/^#(ask|bad|upload)$/.test(location.hash)){ f=FLOWS.map(function(x){return x.id;}).indexOf(location.hash.slice(1)); i=0; }
 
-  function flowsHtml(){
-    $('flows').innerHTML=FLOWS.map(function(x,k){ return '<button type="button" data-f="'+k+'" aria-pressed="'+(k===f)+'">'+x.name+'</button>'; }).join('');
-    [].slice.call($('flows').children).forEach(function(b){ b.addEventListener('click',function(){ f=+b.dataset.f; i=0; build(); draw(); }); });
-  }
+  /* request buttons are made once and only their state changes, so a clicked button keeps focus */
+  $('flows').innerHTML=FLOWS.map(function(x,k){ return '<button type="button" data-f="'+k+'" aria-keyshortcuts="'+(k+1)+'">'+x.name+'</button>'; }).join('');
+  [].slice.call($('flows').children).forEach(function(b){ b.addEventListener('click',function(){ pickFlow(+b.dataset.f); }); });
+  function flowsHtml(){ [].slice.call($('flows').children).forEach(function(b,k){ b.setAttribute('aria-pressed',String(k===f)); }); }
   function build(){
     var F=FLOWS[f]; flowsHtml();
     $('flowTitle').textContent=F.name; $('flowLede').textContent=F.lede;
@@ -269,13 +287,30 @@
     $('live').textContent='Step '+(i+1)+' of '+F.steps.length+', '+AIC[st[3]][0]+': '+st[0]+'. '+st[4].replace(/<[^>]+>/g,'');
     save();
   }
+  function pickFlow(k){ if(k===f){ i=0; draw(); return; } f=k; i=0; build(); draw(); }
   function next(){ var F=FLOWS[f]; if(i<F.steps.length-1){ i++; draw(); } else { f=(f+1)%FLOWS.length; i=0; build(); draw(); } }
   function prev(){ if(i>0){ i--; draw(); } }
   $('next').addEventListener('click',next); $('prev').addEventListener('click',prev);
   $('all').addEventListener('click',function(){ var on=$('wt').classList.toggle('all'); this.setAttribute('aria-pressed',String(on)); this.textContent= on ? 'Show only the current step' : 'Show every step’s details'; });
+  [].slice.call(document.querySelectorAll('a[href="#keys"]')).forEach(function(a){ a.addEventListener('click',function(){ $('keys').open=true; }); });
+  /* keyboard shortcuts: only while focus is inside this card, so they never fire elsewhere on the page (WCAG 2.1.4) */
   $('map').addEventListener('keydown',function(e){
-    if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.classList.contains('map-scroll')) return;  /* arrows scroll the map there */
-    if(e.key==='ArrowRight'){ e.preventDefault(); next(); } else if(e.key==='ArrowLeft'){ e.preventDefault(); prev(); }
+    if(e.ctrlKey || e.metaKey || e.altKey) return;
+    var t=e.target, inScroller=t.classList.contains('map-scroll');
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable) return;
+    var k=e.key, F=FLOWS[f], done=true;
+    if((k==='ArrowRight' && !inScroller) || k==='n' || k==='N' || k==='j' || k==='J') next();
+    else if((k==='ArrowLeft' && !inScroller) || k==='p' || k==='P' || k==='k' || k==='K') prev();
+    else if(k==='Home' && !inScroller){ i=0; draw(); }
+    else if(k==='End' && !inScroller){ i=F.steps.length-1; draw(); }
+    else if(/^[1-9]$/.test(k) && FLOWS[+k-1]) pickFlow(+k-1);
+    else if(k==='d' || k==='D') $('all').click();
+    else if(k==='?' || (k==='/' && e.shiftKey)){ var g=$('keys'); g.open=!g.open; }
+    else done=false;
+    if(!done) return;
+    e.preventDefault();
+    /* a new request rebuilds the list; keep focus inside the card so the next key still works */
+    if(!$('map').contains(document.activeElement)){ var b=$('flows').querySelector('[aria-pressed="true"]'); if(b) b.focus(); }
   });
   build(); draw();
 })();
