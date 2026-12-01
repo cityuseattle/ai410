@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI 410 · M1 Part 2 slides</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<section class="slide s1" id="s1">
+  <div class="eyebrow">AI 410 · AI Engineering · Module 1</div>
+  <h1>Lecture Part 2:<br>What an LLM Actually Does</h1>
+  <div class="bar"></div>
+  <div class="foot"><span><b>City University of Seattle</b> · School of Technology &amp; Computing</span><span>Narrated with a synthetic voice · captions available</span></div>
+</section>
+<section class="slide" id="s2">
+  <div class="eyebrow">Next-token prediction</div>
+  <h2 style="margin-bottom:36px">One token at a time</h2>
+  <div class="ctx">the cat sat on the <span class="nx" data-step="3">mat</span></div>
+  <div class="bars" data-step="2">
+    <div class="brow top"><span class="w">mat</span><span class="b" style="width:91.8%"></span><span class="pc">51%</span></div>
+    <div class="brow"><span class="w">floor</span><span class="b" style="width:41.4%"></span><span class="pc">23%</span></div>
+    <div class="brow"><span class="w">sofa</span><span class="b" style="width:23.400000000000002%"></span><span class="pc">13%</span></div>
+    <div class="brow"><span class="w">bed</span><span class="b" style="width:16.2%"></span><span class="pc">9%</span></div>
+    <div class="brow"><span class="w">roof</span><span class="b" style="width:7.2%"></span><span class="pc">4%</span></div>
+  </div>
+  <div class="foot"><span><b>AI 410</b> · Module 1 · Part 2</span><span>What an LLM actually does</span></div>
+</section>
+<section class="slide" id="s3">
+  <div class="eyebrow">Sampling</div>
+  <h2>Same input, different answers</h2>
+  <div class="cols">
+    <div class="col" data-step="2"><h3>Temperature down</h3><p class="ans">The top word wins almost every draw.</p><p class="same">Steadier: think support bot.</p></div>
+    <div class="col" data-step="2"><h3>Temperature up</h3><p class="ans">The odds flatten out; more variety.</p><p class="same">Livelier: think brainstorming.</p></div>
+  </div>
+  <div class="notes" style="margin-top:40px"><div class="note" data-step="3">"It worked once" is never a complete Evaluate.</div></div>
+  <div class="foot"><span><b>AI 410</b> · Module 1 · Part 2</span><span>What an LLM actually does</span></div>
+</section>
+<section class="slide" id="s4">
+  <div class="eyebrow">Context window</div>
+  <h2 style="margin-bottom:36px">What the model sees: this request only</h2>
+  <div class="stack">
+    <div class="layer" data-step="2">System instruction</div>
+    <div class="layer" data-step="2">Chat history your backend chose to resend</div>
+    <div class="layer" data-step="2">Retrieved documents (Module 2)</div>
+    <div class="layer" data-step="2">The user's latest message</div>
+    <div class="layer dim2" data-step="3">Last request: forgotten, unless you send it again</div>
+  </div>
+  <div class="foot"><span><b>AI 410</b> · Module 1 · Part 2</span><span>What an LLM actually does</span></div>
+</section>
+<section class="slide" id="s5">
+  <div class="eyebrow">Two levers</div>
+  <h2>Prompt vs. context engineering</h2>
+  <div class="cols">
+    <div class="col" data-step="2"><h3>Prompt engineering</h3><p class="ans">How should I word the request?</p><p class="same">Lives in the instruction text.</p></div>
+    <div class="col" data-step="3"><h3>Context engineering</h3><p class="ans">What should the model see at all?</p><p class="same">Lives in the backend code that builds each request.</p></div>
+  </div>
+  <div class="foot"><span><b>AI 410</b> · Module 1 · Part 2</span><span>What an LLM actually does</span></div>
+</section>
+<section class="slide" id="s6">
+  <div class="eyebrow">Worked example</div>
+  <h2 style="margin-bottom:40px">"What's my name?"</h2>
+  <div class="cols">
+    <div class="col" data-step="2"><h3>What the user sees</h3><p class="ans">I'm Dana.</p><p class="ans">What's my name?</p><p class="ans" style="color:#b42318">"I don't know your name."</p></div>
+    <div class="col" data-step="3"><h3>What the model sees</h3><p class="ans">What's my name?</p><p class="same">The backend sent only the latest message.</p></div>
+  </div>
+  <div class="foot"><span><b>AI 410</b> · Module 1 · Part 2</span><span>What an LLM actually does</span></div>
+</section>
+<section class="slide" id="s7">
+  <div class="eyebrow">Common mistakes</div>
+  <h2 style="margin-bottom:44px">Three to avoid</h2>
+  <div class="mist">
+    <div class="mi" data-step="2"><div class="n">1</div><div><h4>Believing the model remembers you</h4><p>It only sees this request. History is your backend's job.</p></div></div>
+    <div class="mi" data-step="3"><div class="n">2</div><div><h4>Testing once</h4><p>Sampling means one good answer proves little. Run important checks several times.</p></div></div>
+    <div class="mi" data-step="4"><div class="n">3</div><div><h4>Sending ever-longer history</h4><p>Every resent turn costs tokens and eventually hits the context window. Trim or summarise.</p></div></div>
+  </div>
+  <div class="foot"><span><b>AI 410</b> · Module 1 · Part 2</span><span>What an LLM actually does</span></div>
+</section>
+<section class="slide" id="s8">
+  <div class="eyebrow">Quick check</div>
+  <h2>Before you move on</h2>
+  <div class="check" data-step="2">The page keeps every message, but the backend receives only the latest one.<br>Does the model remember earlier turns? Decide, then confirm it in Week 1's build.</div>
+  <div class="next" data-step="3"><span>Next →</span> Part 3: the agentic loop and tool calling</div>
+  <div class="foot"><span><b>AI 410</b> · Module 1 · Part 2</span><span>What an LLM actually does</span></div>
+</section>
+
+<script>
+function show() {
+  var m = (location.hash || '#s1-1').slice(1).split('-'), id = m[0], step = +m[1] || 1;
+  document.querySelectorAll('.slide').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+  document.querySelectorAll('#' + id + ' [data-step]').forEach(function (e) { e.classList.toggle('shown', +e.dataset.step <= step); });
+}
+addEventListener('hashchange', show); show();
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:06.350
+This is AI 410, Module 1, Lecture Part 3: the agentic loop, and tool calling.
+
+2
+00:00:07.750 --> 00:00:12.075
+A plain chat app is one round trip: message in, text out.
+
+3
+00:00:12.525 --> 00:00:20.925
+An agent adds a loop. Your backend tells the model which functions exist: a name, a description, and a schema for the arguments.
+
+4
+00:00:22.325 --> 00:00:27.150
+Here's one run. A user asks: what's 342 times 87?
+
+5
+00:00:27.600 --> 00:00:33.350
+The backend sends the message to Gemini, along with the declaration for a calculate tool.
+
+6
+00:00:33.800 --> 00:00:42.075
+Gemini doesn't answer yet. It replies with a function call: calculate, with the expression 342 times 87.
+
+7
+00:00:42.525 --> 00:00:49.000
+Your backend runs the real Python function, and gets 29,754.
+
+8
+00:00:49.450 --> 00:00:55.850
+It sends that result back to Gemini, with the history so far. That's the loop, and it can repeat.
+
+9
+00:00:56.300 --> 00:01:01.675
+Finally, Gemini replies in text, and the backend returns it to the frontend.
+
+10
+00:01:03.075 --> 00:01:06.700
+This is what the model reads: the tool declaration.
+
+11
+00:01:07.150 --> 00:01:12.150
+A name, a description that says when to use it, and a schema for its arguments.
+
+12
+00:01:13.550 --> 00:01:16.075
+Notice what the model never does.
+
+13
+00:01:16.525 --> 00:01:27.450
+It never runs the function. It only asks. So deciding which functions to expose is an engineering judgment, not a detail. You'll practice it in the Part B challenge.
+
+14
+00:01:28.850 --> 00:01:30.750
+Four common mistakes.
+
+15
+00:01:31.200 --> 00:01:37.625
+A vague tool description. It's the only thing the model reads when deciding whether to call a tool.
+
+16
+00:01:38.075 --> 00:01:44.275
+Forgetting to send the result back. Without a function response, the model never gets to answer.
+
+17
+00:01:44.725 --> 00:01:51.625
+No limit on the loop. A model that keeps asking for tools can loop forever, so cap the number of turns.
+
+18
+00:01:52.075 --> 00:01:59.075
+And letting a tool crash the request. Catch the error, and return it as data, so the model can explain it.
+
+19
+00:02:00.475 --> 00:02:02.600
+A quick check before the build.
+
+20
+00:02:03.050 --> 00:02:12.700
+A user asks: what's two plus two, and what's ten times that? How many times might the loop go round, and what does the backend send Gemini on each pass?
+
+21
+00:02:13.150 --> 00:02:18.525
+Then open the Agentic Loop Simulator, and watch where each example exits the loop.

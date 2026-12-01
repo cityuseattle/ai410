@@ -1,0 +1,106 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "gap": 0.45,
+ "slide_tail": 0.6,
+ "say": [
+  [
+   "AI 410",
+   "AI four ten"
+  ],
+  [
+   "FastAPI",
+   "Fast A P I"
+  ],
+  [
+   "JSON",
+   "jay-son"
+  ],
+  [
+   "Codespaces",
+   "Code spaces"
+  ],
+  [
+   "slash chat",
+   "slash chat"
+  ],
+  [
+   "29,754",
+   "twenty-nine thousand, seven hundred fifty-four"
+  ],
+  [
+   "342",
+   "three forty-two"
+  ],
+  [
+   "87",
+   "eighty-seven"
+  ]
+ ],
+ "title": "AI 410 · Module 1 · Lecture Part 2: What an LLM Actually Does",
+ "slides": [
+  {
+   "id": "s1",
+   "lines": [
+    "This is AI 410, Module 1, Lecture Part 2: what an LLM actually does."
+   ]
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "An LLM reads a sequence of tokens, which are word pieces, and predicts the next one.",
+    "It gives every token it knows a score, and turns the scores into odds.",
+    "Then it draws one, adds it to the text, and repeats, until it decides to stop."
+   ]
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "Because each token is drawn from odds, the same input can give different answers.",
+    "Temperature controls the spread. Turn it down, and the top word wins almost every time. Turn it up, and the odds flatten out.",
+    "That's a feature for writing, and a hazard for software. It's why \"it worked once\" is never a complete evaluation."
+   ]
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "Everything the model knows about your conversation is whatever fits in its context window, for that one request.",
+    "That's the system instruction, any chat history your backend chose to resend, any retrieved documents, and the user's latest message.",
+    "It doesn't remember the last request, unless you send it again."
+   ]
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "That gives you two levers.",
+    "Prompt engineering asks: how should I word the request?",
+    "Context engineering asks: what should the model see at all? That lives in your backend code, which decides what goes into each request."
+   ]
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "Here's how that bites.",
+    "A student types: I'm Dana. Then: what's my name? The model says it doesn't know.",
+    "The page shows both messages, but the backend sent only the latest one. What the user sees, and what the model sees, are different things."
+   ]
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "Three common mistakes.",
+    "Believing the model remembers you. History is your backend's job.",
+    "Testing once. One good answer proves little, so run important checks several times.",
+    "And sending ever-longer history. Every resent turn costs tokens, and eventually it won't fit. Real apps trim or summarise."
+   ]
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "A quick check before you move on.",
+    "The page keeps every message, but the backend receives only the latest one. Does the model remember earlier turns? Decide, then confirm it in Week 1's build.",
+    "Next, in Part 3: the agentic loop, and tool calling."
+   ]
+  }
+ ]
+}
