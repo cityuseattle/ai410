@@ -21,6 +21,7 @@ Students reach these pages from Brightspace. Graded work is submitted in Brights
 | `module-5/index.html` | Term Project |
 | `module-5/example-project.html` | Example Term Project (Flashcard Coach): interactive demo |
 | `reference/` | Concept Companion, starter-code walkthrough, Concept Debate example |
+| `CHANGELOG.md` | What changed for students in each version |
 | `archive/` | Frozen, browsable copies of earlier versions (e.g. `archive/v1.1/`, made with `tools/archive_version.py`) |
 | `assets/` | Shared `course.css` and `course.js`, images |
 | `figures/` | Build scripts for the interactive figures inside lessons (see `figures/README.md`) |
@@ -38,6 +39,8 @@ python3 tools/check_site.py --videos   # also confirm embedded YouTube videos st
 ```
 
 Push to `main` and GitHub Pages republishes in a few minutes.
+
+If a change affects what students do, submit, or how it is graded, add a line under **Unreleased** in `CHANGELOG.md` in the same PR.
 
 **Brightspace links depend on these paths and `#section` ids.** Don't rename a page or a section `id` without updating the Brightspace links that point to it.
 
