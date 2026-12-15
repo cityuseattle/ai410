@@ -41,12 +41,6 @@
         .nt ol, .nt ul { margin:6px 0; padding-left:22px; } .nt li { margin-bottom:4px; }
         .nt-tag { display:inline-block; font-size:0.68rem; font-weight:800; letter-spacing:0.07em; text-transform:uppercase; color:var(--blue); border:1.5px solid var(--blue); border-radius:999px; padding:1px 8px; margin-right:8px; vertical-align:2px; }
         .nt .small { color:var(--muted); }
-        .levels { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:8px 0 4px; }
-        .levels span { border:1.5px solid var(--border); border-radius:6px; padding:5px 8px; font-size:0.78rem; color:var(--muted); background:var(--surface); }
-        .levels span b { display:block; font-size:0.8rem; color:var(--text); }
-        .levels span.on { border-color:var(--blue); box-shadow:inset 0 0 0 1px var(--blue); }
-        .levels span.on b { color:var(--blue); }
-        @media (max-width:560px){ .levels { grid-template-columns:1fr; } }
         .selfcheck fieldset { border:1px solid var(--border); border-radius:8px; padding:10px 14px 8px; margin:10px 0; background:var(--surface); }
         .selfcheck legend { font-weight:700; font-size:0.88rem; padding:0 4px; }
         .selfcheck label { display:flex; gap:8px; align-items:flex-start; margin:5px 0; font-size:0.88rem; cursor:pointer; }
@@ -110,14 +104,14 @@
             <p class="stage-tagline">Graded under Build: Create, 12 of the 100 AIC points. The AI-assisted starting point, not the deliverable.</p>
             <div class="nt" id="predict">
                 <h4><span class="nt-tag">Novice track</span>Predict first (3 minutes, ungraded)</h4>
-                <p>You can only judge the AI's build if you expected something first. Before you paste the prompt, create <code>PREDICT.md</code> in your repo and answer three questions in a line or two each:</p>
+                <p>You can only judge the AI's build if you expected something first. Before you paste the prompt, add a <code>## Prediction</code> heading to <code>NOTES.md</code> and answer three questions in a line or two each:</p>
                 <ol>
                     <li><b>Files.</b> Which files and folders do you expect the assistant to create?</li>
                     <li><b>The tool call.</b> For "what's 342 times 87?", what should happen, hop by hop? Who calls the calculator: the model or your backend?</li>
                     <li><b>One risk.</b> One thing you think the assistant might get wrong.</li>
                 </ol>
-                <p>Commit it <em>before</em> you prompt (<code>git add PREDICT.md</code>, then <code>git commit -m "Predict first"</code>), so your history shows it came first. Guessing wrong is fine. The point is to have something of your own to compare against. In Evaluate, start where the AI's build differs from your prediction.</p>
-                <p class="small">Ungraded, and it doesn't change how Create / Scaffold is graded. No AI for this part: a prediction the assistant wrote isn't yours.</p>
+                <p>Commit it <em>before</em> you prompt (<code>git add NOTES.md</code>, then <code>git commit -m "Predict first"</code>), so your history shows it came first. Guessing wrong is fine. The point is to have something of your own to compare against. In Evaluate, start where the AI's build differs from your prediction.</p>
+                <p class="small">Ungraded, and it doesn't change how Create / Scaffold is graded. No AI for this part: a prediction the assistant wrote isn't yours (see the <a href="../start-here/ai-use.html#activities">AI Use Guide</a>).</p>
             </div>
             <p>Open your starter-code folder in Codespaces (or locally) and prompt your AI assistant to build the app. A reasonable starting prompt:</p>
 <pre tabindex="0">Build a full-stack chat app in THIS existing workspace (the starter-code
@@ -186,6 +180,7 @@ workspace or project:
             <div class="nt" id="confidence">
                 <h4><span class="nt-tag">Novice track</span>Before you test: how sure are you?</h4>
                 <p>Write one line at the top of your Evaluate note <em>before</em> running anything: <b>"Confidence the build is correct: _ / 5."</b> After testing, add: <b>"Tests that passed: _ of _. I was over-confident / about right / under-confident."</b></p>
+                <p><b>Honesty here never costs points.</b> Evaluate is graded on your tests and what you found, not on your confidence number. "I was over-confident" is a useful finding, not a mistake.</p>
                 <p class="small">A polished app can look finished and still be wrong. The gap between how sure you were and what the tests showed is worth knowing about yourself.</p>
             </div>
 
@@ -195,11 +190,6 @@ workspace or project:
             </div>
 
             <p>Test it on purpose. At minimum, try:</p>
-            <div class="levels" role="group" aria-label="Evaluate support level by module">
-                <span class="on"><b>Module 1 · Guided</b>You get the test list</span>
-                <span><b>Module 2 · Coached</b>Told something's wrong, not what</span>
-                <span><b>Modules 3–4 · Independent</b>You design the tests</span>
-            </div>
             <ul>
                 <li>A message that clearly needs the tool (e.g. "what's 342 times 87?") — did it actually call the tool, or guess the answer in text?</li>
                 <li>A message that doesn't need the tool at all — did it answer directly instead of forcing a tool call?</li>
