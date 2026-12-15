@@ -21,6 +21,7 @@ Changes to the AI 410 student site that affect what students do, submit, or how 
 - Lessons: the Week 1 / Week 2 tabs are searchable, the menu shows which week is open, and the Week N labels are links.
 - Concept Debates are explicitly on the Brightspace discussion board. Each Term Project phase is submitted in Brightspace.
 - New Term Project System map (`module-5/system-map.html`): the example project drawn as one system, with runs to step through and keyboard shortcuts.
+- Novice track, preview on AIC 1 only (ungraded): predict first (`PREDICT.md` committed before prompting), a three-question readiness check before Evaluate, a confidence line in the Evaluate note, and a Guided / Coached / Independent strip showing how Evaluate support fades across modules.
 
 ## v2.1: the AI Challenge (Nov 19, 2026)
 
