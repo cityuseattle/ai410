@@ -97,7 +97,7 @@
         <div class="table-wrap" tabindex="0"><table class="mini">
             <tr><th>Function</th><th>Must do</th></tr>
             <tr><td><code>hit_rate(eval_set, search_fn, k)</code></td><td>Count a question as a hit when one of its top-k results has the right article <em>and</em> contains the answer phrase. Skip the unanswerable questions. Return the rate and the IDs of the misses. On the vendor's pipeline at k=1 it must report 0.5625.</td></tr>
-            <tr><td><code>chunk_article(article_id, text)</code></td><td>Your chunking. Every chunk is labelled with its article, non-empty, and at most 800 characters (the chat model's prompt budget). No answer may be lost. It must beat the vendor's hit rate at k=1.</td></tr>
+            <tr><td><code>chunk_article(article_id, text)</code></td><td>Your chunking. Every chunk is labeled with its article, non-empty, and at most 800 characters (the chat model's prompt budget). No answer may be lost. It must beat the vendor's hit rate at k=1.</td></tr>
             <tr><td><code>answer_or_abstain(question, search_fn, min_score)</code></td><td>Look at the top result. Below <code>min_score</code>, or no result: abstain. Otherwise answer from it. Defaults to your <code>MIN_SCORE</code>.</td></tr>
         </table></div>
         </div>

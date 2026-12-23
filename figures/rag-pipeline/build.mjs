@@ -77,7 +77,7 @@ const Q_HOME = [QH.x + QH.w / 2, QH.y + QH.d / 2, 3];
 const KNOB = [-48, 56], KNOB_R = 8, DIAL_R = 14, KNOB_Z = [4, 10];
 const KSPAN = (Math.PI * 4) / 3;
 const knobAngle = (i) => -Math.PI / 2 - KSPAN / 2 + (KSPAN * i) / 4 + Math.PI / 4; // i = k - 1
-// prompt board, front centre
+// prompt board, front center
 const BOARD = { x: -18, y: -2, w: 58, d: 74, r: 2.5 };
 const BOARD_H = 2.4;
 const SLIP = { w: 46, d: 6.4, h: 0.8 };
@@ -386,7 +386,7 @@ const part = (id, svg, extra = "") => `<g data-part="${id}"${extra}>${svg}</g>`;
 const cardsByDepth = store.map((_, i) => i).sort((a, b) => depth(cardX(a), CARD.y) - depth(cardX(b), CARD.y));
 
 const FIGURE_LABEL =
-  `A card-file bench that does retrieval. At the back, a tray of ${titles.length} Northwind documents feeds a cutter that splits them into ${N} chunk cards of 30 words, an embedding press stamps a fingerprint into each card, and the cards stand in a card file labelled Chroma. In front, a question card sits in a holder. The same press stamps the question, every card in the file rises by its cosine score against it, a top-k knob keeps the highest k, and those chunks are clipped onto a prompt board below a system sheet. The board feeds a box labelled model, with a tools pad on top, and an answer slip slides out of its front.`;
+  `A card-file bench that does retrieval. At the back, a tray of ${titles.length} Northwind documents feeds a cutter that splits them into ${N} chunk cards of 30 words, an embedding press stamps a fingerprint into each card, and the cards stand in a card file labeled Chroma. In front, a question card sits in a holder. The same press stamps the question, every card in the file rises by its cosine score against it, a top-k knob keeps the highest k, and those chunks are clipped onto a prompt board below a system sheet. The board feeds a box labeled model, with a tools pad on top, and an answer slip slides out of its front.`;
 
 const BODY = [
   plate(),

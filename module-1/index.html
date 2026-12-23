@@ -1266,7 +1266,7 @@ function place() {
   }
   if (flight > 0.999 && step >= 5) markWinner(true);
   caret.style.opacity = flight > 0.2 ? 0 : 1;
-  // the tape: dividers at running totals, words centred in their segments
+  // the tape: dividers at running totals, words centered in their segments
   dividerLayer.style.opacity = segShow.toFixed(2);
   segLayer.style.opacity = segShow.toFixed(2);
   for (let i = 0; i < N - 1; i++) setT(dividers[i], shift(D.tape.x + cut[i] * D.tape.len, 0, 0));
@@ -1376,7 +1376,7 @@ place();
       <ul>
         <li><b>Believing the model remembers you.</b> It only sees what's in this request. History is your backend's job.</li>
         <li><b>Testing once.</b> Sampling means one good answer proves little. Run important checks several times.</li>
-        <li><b>Sending ever-longer history.</b> Every resent turn costs tokens and eventually hits the context window. Real apps trim or summarise.</li>
+        <li><b>Sending ever-longer history.</b> Every resent turn costs tokens and eventually hits the context window. Real apps trim or summarize.</li>
       </ul>
     </div>
     <div class="callout violet">

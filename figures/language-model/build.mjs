@@ -32,7 +32,7 @@ const SLOT = 30; // tile pitch
 const TILE = { w: 26, d: 13, h: 6 };
 const RAIL = { x: -128, y: 36, w: 6 * SLOT + 8, d: 19, r: 2 };
 const RAIL_H = 4;
-const slotX = (i) => RAIL.x + 4 + SLOT / 2 + i * SLOT; // tile centre
+const slotX = (i) => RAIL.x + 4 + SLOT / 2 + i * SLOT; // tile center
 const TILE_Y = RAIL.y + RAIL.d / 2;
 
 // read head: a carriage on a tall rail just behind the tiles, a finger over each tile
@@ -199,7 +199,7 @@ const pistonSvg = (cx, rise) => {
   return S(k.slabOf(plan, SLEEVE.h - 0.5, h + 0.5, P, 2), { tone: "mid" });
 };
 
-// a word tile, drawn at a given centre and base height
+// a word tile, drawn at a given center and base height
 function tileSvg(cx, cy, z, word, size) {
   const plan = box(cx, cy, size.w, size.d, 1.2);
   const top = z + size.h;
@@ -548,7 +548,7 @@ function place() {
   }
   if (flight > 0.999 && step >= 5) markWinner(true);
   caret.style.opacity = flight > 0.2 ? 0 : 1;
-  // the tape: dividers at running totals, words centred in their segments
+  // the tape: dividers at running totals, words centered in their segments
   dividerLayer.style.opacity = segShow.toFixed(2);
   segLayer.style.opacity = segShow.toFixed(2);
   for (let i = 0; i < N - 1; i++) setT(dividers[i], shift(D.tape.x + cut[i] * D.tape.len, 0, 0));
