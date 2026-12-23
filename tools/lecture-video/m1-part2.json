@@ -91,7 +91,7 @@
     "Three common mistakes.",
     "Believing the model remembers you. History is your backend's job.",
     "Testing once. One good answer proves little, so run important checks several times.",
-    "And sending ever-longer history. Every resent turn costs tokens, and eventually it won't fit. Real apps trim or summarise."
+    "And sending ever-longer history. Every resent turn costs tokens, and eventually it won't fit. Real apps trim or summarize."
    ]
   },
   {

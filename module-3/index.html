@@ -148,7 +148,7 @@
     </div>
     <p>In AIC 1 you saw that the same prompt can produce different outputs. Until now that mostly affected wording. But when the model produces <em>tool arguments</em>, its output goes straight into your code, and code is not forgiving. The model might send <code>{"expr": "25*4"}</code> instead of <code>{"expression": ...}</code>, an empty string, a number where a string belongs, or a perfectly formed <code>"sqrt(banana)"</code>.</p>
     <p>The course description calls this "probabilistic logic for handling nondeterministic outputs." In practice it means one habit: <strong>treat model output like user input</strong>. You wouldn't pass a web form's text straight into a database; don't pass a model's arguments straight into a function. Check them against a <strong>schema</strong> first: in Python, a Pydantic model that says exactly what shape and values are allowed.</p>
-    <p>It helps to sort the ways model output goes wrong, because each needs a different defence:</p>
+    <p>It helps to sort the ways model output goes wrong, because each needs a different defense:</p>
     <div class="table-wrap" tabindex="0"><table class="t">
       <tr><th>What goes wrong</th><th>Example</th><th>Caught by a schema?</th></tr>
       <tr><td><b>Shape</b>: missing or misnamed field</td><td><code>{"expr": "25*4"}</code></td><td>Yes</td></tr>

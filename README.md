@@ -54,7 +54,7 @@ If a change affects what students do, submit, or how it is graded, add a line un
   - Inline SVG diagrams need `role="img"` and an `aria-label`.
   - Live updates go through a `.sr-only` `aria-live` element.
   - Smooth scrolling is `html:focus-within` only, so `#section` links from Brightspace land correctly.
-- **Videos:** "Watch first" videos must have human captions. Videos with only auto-generated captions are labelled "Optional video", and the notes cover the same material.
+- **Videos:** "Watch first" videos must have human captions. Videos with only auto-generated captions are labeled "Optional video", and the notes cover the same material.
 - **Free tiers only:** everything runs in GitHub Codespaces on free tiers. Anything that needs a paid key is optional.
 
 ### Full accessibility audit (each term)

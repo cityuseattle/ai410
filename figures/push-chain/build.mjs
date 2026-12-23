@@ -187,7 +187,7 @@ function backend() {
   const ticks = k.radialTicks(dx, dy, DIAL_R - 0.4, 20, 5, BACK_H + 1, [1, 2.2], P, DIAL_FROM, DIAL_SPAN);
   out.push(L(ticks.minor, { tone: "lo" }), L(ticks.major, { tone: "mid" }));
   const a200 = DIAL_FROM + DIAL_SPAN * 0.25;
-  // the 200 mark, labelled just outside the bezel so the needle never covers it
+  // the 200 mark, labeled just outside the bezel so the needle never covers it
   out.push(topText(dx + Math.cos(a200) * (DIAL_R + 4.2) + 1, dy + Math.sin(a200) * (DIAL_R + 4.2), BACK_H, "200", 2.4, "hi", "middle"));
   out.push(topText(dx, dy + 5, BACK_H + 1, "HTTP", 1.8, "lo", "middle"));
   // receipt slot on the right face, at the slip's height
